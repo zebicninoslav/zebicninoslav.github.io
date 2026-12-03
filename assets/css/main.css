@@ -527,6 +527,8 @@
   }
 
   /* ---- Real screenshot visual ---- */
+  .project--featured .project-visual--shot { min-height: 380px; }
+  .project--featured .project-visual--shot img { position: absolute; inset: 0; object-position: left top; }
   .project-visual--shot {
     padding: 0; display: block; background: var(--bg-sunken);
     &::before { display: none; }
