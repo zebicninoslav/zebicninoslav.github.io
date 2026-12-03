@@ -1,0 +1,166 @@
+// Portfolio · main.js: vanilla ES module, no dependencies.
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Reveal on view ---------- */
+function initReveal() {
+  const items = [...document.querySelectorAll('.reveal')];
+  items.forEach((el, i) => el.style.setProperty('--i', i % 8));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io.observe(el));
+}
+
+/* ---------- Hero spotlight follows pointer ---------- */
+function initSpotlight() {
+  const hero = document.querySelector('.hero');
+  const glow = hero?.querySelector('.hero-glow');
+  if (!glow || reduceMotion || !matchMedia('(pointer: fine)').matches) return;
+  let frame = 0;
+  hero.addEventListener('pointermove', (e) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const r = hero.getBoundingClientRect();
+      glow.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`);
+      glow.style.setProperty('--y', `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+}
+
+/* ---------- Accessible tabs (editor) ---------- */
+function initTabs() {
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (tab) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (dir) { e.preventDefault(); select(tabs[(i + dir + tabs.length) % tabs.length]); }
+      });
+    });
+  });
+}
+
+/* ---------- Toast ---------- */
+const toastEl = document.querySelector('.toast');
+let toastTimer;
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+}
+
+/* ---------- Command palette (⌘K / Ctrl+K) ---------- */
+function initPalette() {
+  const dlg = document.getElementById('palette');
+  if (!dlg) return;
+  const input = dlg.querySelector('input');
+  const items = [...dlg.querySelectorAll('[role="option"]')];
+  const empty = dlg.querySelector('.palette-empty');
+  let active = 0;
+
+  const visible = () => items.filter((li) => !li.hidden);
+  const highlight = (idx) => {
+    const v = visible();
+    if (!v.length) return;
+    active = (idx + v.length) % v.length;
+    items.forEach((li) => li.setAttribute('aria-selected', 'false'));
+    v[active].setAttribute('aria-selected', 'true');
+    v[active].scrollIntoView({ block: 'nearest' });
+  };
+
+  const open = () => {
+    if (dlg.open) return;
+    input.value = '';
+    filter();
+    dlg.showModal();
+    input.focus();
+  };
+
+  const run = (li) => {
+    dlg.close();
+    if ('mailAction' in li.dataset) {
+      location.href = mailto('Project inquiry');
+      toast('Opening your email app…');
+    } else if (li.dataset.href) {
+      if ('external' in li.dataset) window.open(li.dataset.href, '_blank', 'noopener');
+      else location.hash = li.dataset.href;
+    }
+  };
+
+  function filter() {
+    const q = input.value.trim().toLowerCase();
+    items.forEach((li) => { li.hidden = q && !li.textContent.toLowerCase().includes(q); });
+    empty.hidden = visible().length > 0;
+    highlight(0);
+  }
+
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); highlight(active + 1); }
+    if (e.key === 'ArrowUp')   { e.preventDefault(); highlight(active - 1); }
+    if (e.key === 'Enter')     { e.preventDefault(); const v = visible()[active]; if (v) run(v); }
+  });
+  items.forEach((li) => {
+    li.addEventListener('click', () => run(li));
+    li.addEventListener('pointermove', () => highlight(visible().indexOf(li)));
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // backdrop click
+
+  document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+  });
+
+  // Show the right shortcut label per platform
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) document.querySelectorAll('.kbd-btn kbd').forEach((k) => (k.textContent = 'Ctrl K'));
+}
+
+/* ---------- Email: never printed in the HTML, assembled at runtime ---------- */
+const MAIL = ['zebicninoslav', 'gmail.com'];
+const mailto = (subject = '') =>
+  `mailto:${MAIL.join('@')}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+
+function initMail() {
+  document.querySelectorAll('[data-mail]').forEach((a) => {
+    a.href = mailto(a.dataset.subject);
+  });
+}
+
+/* ---------- Project cards: pointer-tracked border light ---------- */
+function initCards() {
+  if (!matchMedia('(pointer: fine)').matches) return;
+  document.querySelectorAll('.project').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+}
+
+initMail();
+initCards();
+initReveal();
+initSpotlight();
+initTabs();
+initPalette();

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninoslav Zebic · WordPress Developer</title>
+  <meta name="description" content="Freelance WordPress developer building custom block themes, WooCommerce stores and Gutenberg plugins that are fast, accessible and built to last.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zebicninoslav.github.io/">
+  <link rel="canonical" href="https://zebicninoslav.github.io/">
+  <meta property="og:title" content="Ninoslav Zebic · WordPress Developer">
+  <meta property="og:description" content="Custom block themes, WooCommerce and Gutenberg plugins. Fast, accessible, built to last.">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterDisplay-SemiBold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ninoslav Zebic, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x=".5" y=".5" width="39" height="39" rx="10" fill="#0E1013" stroke="#2A2E35"/>
+          <path d="M16 10.5 9.5 17.5 16 24.5" stroke="#EDEEF0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27.5 9 21 26" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9.5 31c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0" stroke="var(--accent)" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ninoslav Zebic</span>
+        <span class="brand-role mono">/wp-dev</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="kbd-btn" type="button" data-open-palette aria-label="Open menu">
+          <span class="mono kbd-label">Search</span><kbd>⌘K</kbd>
+          <span class="menu-label">Menu</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#contact" data-mail data-subject="Project inquiry">Hire me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for freelance projects
+          </p>
+
+          <h1 id="hero-title" class="hero-title reveal">
+            WordPress, engineered<br>
+            <span class="text-dim">to feel</span> premium.
+          </h1>
+
+          <p class="hero-lead reveal">
+            I build custom block themes, WooCommerce stores and Gutenberg plugins:
+            hand-coded, accessible and fast by default. No bloated page builders,
+            no shortcuts.
+          </p>
+
+          <div class="hero-ctas reveal">
+            <a class="btn btn-primary" href="#work">
+              View selected work
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact" data-mail data-subject="New project">Start a project</a>
+          </div>
+
+          <ul class="hero-meta mono reveal" aria-label="Core skills">
+            <li>Block themes</li>
+            <li>Gutenberg / React</li>
+            <li>WooCommerce</li>
+            <li>PHP 8</li>
+            <li>Core Web Vitals</li>
+          </ul>
+        </div>
+
+        <!-- Code editor card -->
+        <div class="editor reveal" role="region" aria-label="Code sample">
+          <div class="editor-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="editor-tabs" role="tablist" aria-label="Files">
+              <button role="tab" aria-selected="true"  aria-controls="pane-theme" id="tab-theme">theme.json</button>
+              <button role="tab" aria-selected="false" aria-controls="pane-block" id="tab-block" tabindex="-1">block.json</button>
+              <button role="tab" aria-selected="false" aria-controls="pane-php"   id="tab-php"   tabindex="-1">render.php</button>
+            </div>
+          </div>
+
+<div class="editor-body">
+<pre role="tabpanel" id="pane-theme" aria-labelledby="tab-theme"><code><span class="t-p">{</span>
+  <span class="t-k">"$schema"</span>: <span class="t-s">"https://schemas.wp.org/trunk/theme.json"</span>,
+  <span class="t-k">"version"</span>: <span class="t-n">3</span>,
+  <span class="t-k">"settings"</span>: <span class="t-p">{</span>
+    <span class="t-k">"appearanceTools"</span>: <span class="t-n">true</span>,
+    <span class="t-k">"layout"</span>: <span class="t-p">{</span>
+      <span class="t-k">"contentSize"</span>: <span class="t-s">"720px"</span>,
+      <span class="t-k">"wideSize"</span>: <span class="t-s">"1240px"</span>
+    <span class="t-p">}</span>,
+    <span class="t-k">"typography"</span>: <span class="t-p">{</span> <span class="t-k">"fluid"</span>: <span class="t-n">true</span> <span class="t-p">}</span>
+  <span class="t-p">}</span>
+<span class="t-p">}</span></code></pre>
+
+<pre role="tabpanel" id="pane-block" aria-labelledby="tab-block" hidden><code><span class="t-p">{</span>
+  <span class="t-k">"apiVersion"</span>: <span class="t-n">3</span>,
+  <span class="t-k">"name"</span>: <span class="t-s">"studio/product-showcase"</span>,
+  <span class="t-k">"title"</span>: <span class="t-s">"Product Showcase"</span>,
+  <span class="t-k">"category"</span>: <span class="t-s">"woocommerce"</span>,
+  <span class="t-k">"supports"</span>: <span class="t-p">{</span>
+    <span class="t-k">"align"</span>: <span class="t-p">[</span><span class="t-s">"wide"</span>, <span class="t-s">"full"</span><span class="t-p">]</span>,
+    <span class="t-k">"interactivity"</span>: <span class="t-n">true</span>
+  <span class="t-p">}</span>,
+  <span class="t-k">"render"</span>: <span class="t-s">"file:./render.php"</span>
+<span class="t-p">}</span></code></pre>
+
+<pre role="tabpanel" id="pane-php" aria-labelledby="tab-php" hidden><code><span class="t-c">&lt;?php</span>
+<span class="t-c">// Server-rendered, cached, zero layout shift.</span>
+<span class="t-f">$products</span> = <span class="t-m">wc_get_products</span>( <span class="t-p">[</span>
+  <span class="t-s">'limit'</span>  =&gt; <span class="t-f">$attributes</span><span class="t-p">[</span><span class="t-s">'count'</span><span class="t-p">]</span>,
+  <span class="t-s">'status'</span> =&gt; <span class="t-s">'publish'</span>,
+<span class="t-p">]</span> );
+<span class="t-c">?&gt;</span>
+<span class="t-p">&lt;</span><span class="t-k">section</span> <span class="t-c">&lt;?php</span> <span class="t-m">echo</span> <span class="t-m">get_block_wrapper_attributes</span>(); <span class="t-c">?&gt;</span><span class="t-p">&gt;</span>
+  <span class="t-c">&lt;?php</span> <span class="t-k">foreach</span> ( <span class="t-f">$products</span> <span class="t-k">as</span> <span class="t-f">$product</span> ) : <span class="t-c">?&gt;</span>
+    <span class="t-c">&lt;!-- card --&gt;</span>
+  <span class="t-c">&lt;?php</span> <span class="t-k">endforeach</span>; <span class="t-c">?&gt;</span>
+<span class="t-p">&lt;/</span><span class="t-k">section</span><span class="t-p">&gt;</span></code></pre>
+</div>
+
+          <div class="editor-status mono" aria-hidden="true">
+            <span><i class="branch"></i>main</span>
+            <span>PHP 8.3</span>
+            <span>WP 6.x</span>
+            <span class="ok">✓ 0 problems</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label mono"><span>01</span> Selected work</p>
+          <h2 id="work-title" class="section-title">Real stores, real code.<br><span class="text-dim">Shipped and maintained.</span></h2>
+          <p class="section-lead">A client store running in production, plus open-source projects you can install and try live in your browser.</p>
+        </header>
+
+        <div class="work-grid">
+
+          <!-- Featured: Nino Studio -->
+          <article class="project project--featured reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock-browser">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mono">ninolures.com</span></div>
+                <div class="mock-shop">
+                  <div class="mock-announce mono">Free shipping in Serbia over 6,000 RSD</div>
+                  <div class="mock-nav"><b>Nino</b><span></span><span></span><span></span><em class="mono">RSD ⇄ USD</em></div>
+                  <div class="mock-products">
+                    <div class="mock-card"><div class="mock-lure l1"></div><span></span><span class="short"></span></div>
+                    <div class="mock-card"><div class="mock-lure l2"></div><span></span><span class="short"></span></div>
+                    <div class="mock-card"><div class="mock-lure l3"></div><span></span><span class="short"></span></div>
+                  </div>
+                  <div class="mock-swatches"><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Live · Client project</span>
+              </div>
+              <h3 class="project-title">Nino Studio</h3>
+              <p class="project-desc">
+                A bilingual WooCommerce store for handmade wooden fishing lures, sold in Serbia and abroad.
+                Custom theme and in-house plugins instead of paid add-ons: colour swatches linked to product images,
+                a courier and shipping-rate manager, RSD/USD switching and a live free-shipping progress message.
+              </p>
+              <ul class="tags mono" aria-label="Tech stack">
+                <li>WooCommerce</li><li>Custom theme</li><li>Custom plugins</li><li>i18n SR/EN</li><li>Multi-currency</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://ninolures.com" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Premium block theme -->
+          <article class="project reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock-theme">
+                <div class="mock-variations">
+                  <div class="v v1"><b>Aa</b><span></span><span></span></div>
+                  <div class="v v2"><b>Aa</b><span></span><span></span></div>
+                  <div class="v v3"><b>Aa</b><span></span><span></span></div>
+                </div>
+                <div class="mock-caption mono">styles/ · 3 variations</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="badge">In development · Open source</span>
+              </div>
+              <h3 class="project-title">Drina <span class="text-dim">Block Theme</span></h3>
+              <p class="project-desc">
+                A premium Full Site Editing theme built entirely on <code>theme.json</code>, block patterns and
+                style variations. WooCommerce-ready, no page builder, zero render-blocking JavaScript.
+              </p>
+              <ul class="tags mono" aria-label="Tech stack">
+                <li>FSE</li><li>theme.json v3</li><li>Patterns</li><li>WooCommerce</li>
+              </ul>
+              <div class="project-links">
+                <span class="link-arrow is-disabled">Live demo coming soon</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Gutenberg blocks plugin -->
+          <article class="project reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="mock-inserter">
+                <div class="mock-search mono">/ blocks</div>
+                <div class="mock-blocks">
+                  <div><i class="ic-grid"></i><span>Showcase</span></div>
+                  <div><i class="ic-price"></i><span>Pricing</span></div>
+                  <div><i class="ic-faq"></i><span>FAQ</span></div>
+                  <div><i class="ic-tabs"></i><span>Tabs</span></div>
+                  <div><i class="ic-stat"></i><span>Stats</span></div>
+                  <div><i class="ic-cta"></i><span>CTA</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="badge">In development · Open source</span>
+              </div>
+              <h3 class="project-title">Studio <span class="text-dim">Blocks</span></h3>
+              <p class="project-desc">
+                A suite of custom Gutenberg blocks built with React and the Interactivity API:
+                server-rendered, accessible, schema-ready and styled through <code>theme.json</code>.
+              </p>
+              <ul class="tags mono" aria-label="Tech stack">
+                <li>React</li><li>Block API v3</li><li>Interactivity API</li><li>PHP</li>
+              </ul>
+              <div class="project-links">
+                <span class="link-arrow is-disabled">Live demo coming soon</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Next sections (Services, About, Contact) come in the next steps -->
+  </main>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <form method="dialog" class="palette-inner">
+      <div class="palette-search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="text" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off" spellcheck="false">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" role="listbox">
+        <li role="option" data-href="#work"><span>Go to Work</span><kbd>G W</kbd></li>
+        <li role="option" data-href="#services"><span>Go to Services</span><kbd>G S</kbd></li>
+        <li role="option" data-href="#about"><span>Go to About</span><kbd>G A</kbd></li>
+        <li role="option" data-href="#contact"><span>Go to Contact</span><kbd>G C</kbd></li>
+        <li role="option" data-mail-action><span>Send me an email</span><kbd>↵</kbd></li>
+        <li role="option" data-href="https://github.com/zebicninoslav" data-external><span>Open GitHub profile</span><kbd>↗</kbd></li>
+      </ul>
+      <p class="palette-empty" hidden>No results.</p>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
