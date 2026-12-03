@@ -168,12 +168,12 @@
         <header class="section-head reveal">
           <p class="section-label mono"><span>01</span> Selected work</p>
           <h2 id="work-title" class="section-title">Real stores, real code.<br><span class="text-dim">Shipped and maintained.</span></h2>
-          <p class="section-lead">A client store running in production, plus open-source projects you can install and try live in your browser.</p>
+          <p class="section-lead">A store running in production, plus open-source projects you can install and try live in your browser.</p>
         </header>
 
         <div class="work-grid">
 
-          <!-- Featured: Nino Studio -->
+          <!-- Featured: Nino Studio (own brand) -->
           <article class="project project--featured reveal">
             <div class="project-visual" aria-hidden="true">
               <div class="mock-browser">
@@ -193,7 +193,7 @@
 
             <div class="project-body">
               <div class="project-top">
-                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Live · Client project</span>
+                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Live · Own brand</span>
               </div>
               <h3 class="project-title">Nino Studio</h3>
               <p class="project-desc">
@@ -355,8 +355,95 @@
       </div>
     </section>
 
-    <!-- Next sections (About, Contact) come in the next steps -->
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="section-label mono"><span>03</span> About</p>
+          <h2 id="about-title" class="section-title">Building with WordPress<br><span class="text-dim">since 2016.</span></h2>
+          <div class="about-text">
+            <p>
+              I'm Ninoslav, a WordPress developer from Loznica, Serbia. I've worked on the web from
+              every side: running my own small web studio, managing e-commerce for a sports retailer,
+              designing and developing at <strong>Brainstorm Force</strong>, the team behind Astra and Spectra,
+              and building client projects at <strong>Chainapp Technologies</strong>.
+            </p>
+            <p>
+              Today I focus on what I enjoy most: custom block themes, WooCommerce and clean, fast code
+              that clients can actually manage themselves. Outside of work you'll find me fishing on the
+              Drina river, which is where the little wave in my logo comes from.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline reveal" aria-label="Experience">
+          <p class="process-title mono">Experience</p>
+          <ol>
+            <li>
+              <span class="mono">2022 – 2023</span>
+              <div><h3>WordPress Developer</h3><p>Chainapp Technologies</p></div>
+            </li>
+            <li>
+              <span class="mono">2020 – 2022</span>
+              <div><h3>Web Designer &amp; Developer</h3><p>Brainstorm Force · Astra &amp; Spectra</p></div>
+            </li>
+            <li>
+              <span class="mono">2019 – 2020</span>
+              <div><h3>Web &amp; IT Manager</h3><p>Olimp Sport · E-commerce</p></div>
+            </li>
+            <li>
+              <span class="mono">2016 – 2017</span>
+              <div><h3>Founder &amp; Developer</h3><p>NCTECH · Web studio</p></div>
+            </li>
+          </ol>
+          <ul class="tags mono about-skills" aria-label="Skills">
+            <li>PHP</li><li>JavaScript</li><li>React</li><li>HTML &amp; CSS</li><li>Gutenberg</li><li>WooCommerce</li><li>Git</li><li>Figma</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <p class="section-label mono"><span>04</span> Contact</p>
+          <h2 id="contact-title" class="contact-title">Have a project in mind?</h2>
+          <p class="contact-lead">Tell me what you're building. I'll get back to you with honest advice, a clear plan and a quote.</p>
+          <div class="contact-ctas">
+            <a class="btn btn-primary btn-lg" href="#contact" data-mail data-subject="Project inquiry">
+              Send me an email
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://www.linkedin.com/in/zebicninoslav/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="contact-meta mono">Loznica, Serbia · CET (UTC+1) · Working with clients worldwide</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x=".5" y=".5" width="39" height="39" rx="10" fill="#0E1013" stroke="#2A2E35"/>
+          <path d="M16 10.5 9.5 17.5 16 24.5" stroke="#EDEEF0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27.5 9 21 26" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M9.5 31c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0" stroke="var(--accent)" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ninoslav Zebic</span>
+      </a>
+      <p class="footer-note mono">© <span data-year>2026</span> · Hand-coded, zero dependencies · Hosted on GitHub Pages</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/zebicninoslav" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/zebicninoslav/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
 
   <!-- ============ COMMAND PALETTE ============ -->
   <dialog class="palette" id="palette" aria-label="Command menu">
@@ -373,6 +460,7 @@
         <li role="option" data-href="#contact"><span>Go to Contact</span><kbd>G C</kbd></li>
         <li role="option" data-mail-action><span>Send me an email</span><kbd>↵</kbd></li>
         <li role="option" data-href="https://github.com/zebicninoslav" data-external><span>Open GitHub profile</span><kbd>↗</kbd></li>
+        <li role="option" data-href="https://www.linkedin.com/in/zebicninoslav/" data-external><span>Open LinkedIn profile</span><kbd>↗</kbd></li>
       </ul>
       <p class="palette-empty" hidden>No results.</p>
     </form>
