@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Ninoslav Zebic</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="color-scheme" content="dark">
+  <!-- Absolute paths: GitHub Pages serves this file for any missing URL, at any depth -->
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    .nf { min-height: 100svh; display: grid; place-items: center; text-align: center; position: relative; isolation: isolate; overflow: hidden; padding: 2rem; }
+    .nf .hero-bg { position: absolute; inset: 0; z-index: -1; }
+    .nf .hero-grid { mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 70%); }
+    .nf-code { font: 600 clamp(6rem, 3rem + 14vw, 12rem)/0.9 var(--font-display); letter-spacing: -0.06em;
+      background: linear-gradient(180deg, var(--fg) 20%, transparent 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nf-term { margin: 1.75rem auto 0; display: inline-block; text-align: left; padding: 0.9rem 1.2rem;
+      border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--bg-sunken);
+      font: 0.85rem/1.7 var(--font-mono); color: var(--fg-dim); }
+    .nf-term b { color: var(--accent); font-weight: 400; }
+    .nf-term .err { color: var(--syn-num); }
+    .nf p.lead { margin-top: 1.5rem; color: var(--fg-muted); font-size: var(--step-1); }
+    .nf .hero-ctas { justify-content: center; }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <div class="hero-bg" aria-hidden="true"><div class="hero-grid"></div><div class="hero-glow" style="--x:50%;--y:50%"></div></div>
+    <div>
+      <h1 class="nf-code">404</h1>
+      <div class="nf-term" aria-hidden="true">
+        <div><b>$</b> get_page( <span id="nf-path">'/…'</span> );</div>
+        <div class="err">✗ WP_Error: this page doesn't exist (anymore).</div>
+      </div>
+      <p class="lead">The page you're looking for has moved or never existed.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="/">
+          Back to homepage
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/#work">See my work</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.getElementById('nf-path').textContent = "'" + location.pathname.slice(0, 40) + "'";
+  </script>
+</body>
+</html>
