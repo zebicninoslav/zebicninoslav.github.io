@@ -613,6 +613,70 @@
   }
 }
 
+/* ---------- Services ---------- */
+@layer sections {
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--line-soft);
+    gap: 1px; /* hairline dividers */
+  }
+  @media (max-width: 960px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .services-grid { grid-template-columns: 1fr; } }
+
+  .service {
+    position: relative;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    padding: clamp(1.5rem, 2.5vw, 2.1rem);
+    background: var(--bg);
+    transition: background 0.3s;
+
+    &:hover { background: var(--bg-raised); }
+    &:hover .service-icon { color: var(--accent); border-color: color-mix(in oklch, var(--accent) 40%, var(--line)); }
+
+    h3 { font: 600 1.12rem/1.3 var(--font-display); letter-spacing: -0.01em; margin-top: 0.4rem; }
+    p { color: var(--fg-muted); font-size: 0.94rem; }
+    code { font-family: var(--font-mono); font-size: 0.85em; color: var(--fg); }
+    ul {
+      margin-top: auto; padding-top: 0.6rem;
+      display: grid; gap: 0.3rem;
+      font-size: 0.74rem; color: var(--fg-dim);
+      li::before { content: "→ "; color: var(--accent); opacity: 0.7; }
+    }
+  }
+  .service-icon {
+    width: 42px; height: 42px; display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 11px;
+    background: var(--bg-sunken); color: var(--fg-muted);
+    transition: color 0.3s, border-color 0.3s;
+    svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  }
+
+  /* Process */
+  .process { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .process-title { font-size: 0.78rem; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem; }
+  .process-steps {
+    list-style: none; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+    counter-reset: step;
+    li {
+      position: relative; padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+      &::before { /* accent progress tick */
+        content: ""; position: absolute; top: -1px; left: 0; width: 32px; height: 1px; background: var(--accent);
+      }
+    }
+    span { font-size: 0.75rem; color: var(--accent); }
+    h4 { font: 600 1.05rem/1.3 var(--font-display); margin: 0.4rem 0 0.4rem; }
+    p { color: var(--fg-muted); font-size: 0.92rem; }
+  }
+  @media (max-width: 860px) { .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .process-steps { grid-template-columns: 1fr; } }
+}
+
 /* ========================================================== utilities */
 @layer utilities {
   /* Entrance animation, staggered by JS-set --i. Content is visible without JS. */
