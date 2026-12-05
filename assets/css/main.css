@@ -861,3 +861,119 @@
     .status-dot::after { animation: none; }
   }
 }
+
+/* ==========================================================================
+   Selected work: premium motion
+   3D tilt with layered depth, a light that follows the pointer, a rotating
+   gradient edge, images that open like a curtain, staggered text and a
+   moving tech strip. All of it calms down with prefers-reduced-motion.
+   ========================================================================== */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@layer sections {
+  /* Tech strip under the heading */
+  .work-marquee {
+    position: relative; overflow: hidden; margin: 0 0 2.25rem;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    .work-marquee-track { display: flex; gap: 2.5rem; width: max-content; animation: work-marquee 38s linear infinite; }
+    span { font: 500 0.8rem/1 var(--font-mono); color: var(--fg-dim); letter-spacing: 0.04em; white-space: nowrap; display: inline-flex; align-items: center; gap: 2.5rem; }
+    span::after { content: "✦"; color: var(--accent); opacity: 0.6; font-size: 0.6rem; }
+    &:hover .work-marquee-track { animation-play-state: paused; }
+  }
+  @keyframes work-marquee { to { transform: translateX(-50%); } }
+
+  #work .work-grid { perspective: 1400px; gap: 1.5rem; }
+
+  #work .project {
+    --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --lift: 0px;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+    transition: transform 0.6s var(--ease-out), border-color 0.4s, box-shadow 0.6s var(--ease-out);
+    translate: none;
+    isolation: isolate;
+    &:hover { translate: none; }
+    &.is-tilting { transition: transform 0.12s linear, border-color 0.4s, box-shadow 0.6s var(--ease-out); }
+    &:hover {
+      --lift: -6px;
+      border-color: transparent;
+      box-shadow: 0 40px 80px -40px color-mix(in oklch, var(--accent) 35%, transparent), 0 20px 50px -30px #000;
+    }
+
+    /* Rotating gradient edge (replaces the old border light) */
+    &::after {
+      padding: 1.5px; opacity: 0;
+      background: conic-gradient(from var(--spin), transparent 0 55%, color-mix(in oklch, var(--accent) 90%, white) 70%, oklch(0.75 0.15 250) 82%, transparent 95%);
+      animation: work-spin 4.5s linear infinite;
+      transition: opacity 0.5s;
+    }
+    &:hover::after { opacity: 1; }
+
+    /* Light that follows the pointer, over the whole card */
+    .work-glow {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+      background: radial-gradient(520px circle at var(--gx) var(--gy), color-mix(in oklch, var(--accent) 13%, transparent), transparent 60%);
+      opacity: 0; transition: opacity 0.4s; mix-blend-mode: screen;
+    }
+    &:hover .work-glow { opacity: 1; }
+
+    /* Big index number */
+    .project-body { position: relative; }
+    .work-index {
+      position: absolute; top: 1.4rem; right: 1.5rem; z-index: 2;
+      font: 600 0.72rem/1 var(--font-mono); letter-spacing: 0.12em; color: var(--fg-dim);
+      transform: translateZ(40px);
+      b { font-size: 1.9rem; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1px var(--line); transition: -webkit-text-stroke-color 0.4s; }
+    }
+    &:hover .work-index b { -webkit-text-stroke-color: var(--accent); }
+
+    /* Depth: the image sits back, the text comes forward */
+    .project-visual { transform: translateZ(0); transform-style: preserve-3d; }
+    .project-body { transform: translateZ(30px); }
+    .project-visual--shot img {
+      transform: scale(1.08) translate(calc(var(--ry) * -1.2), calc(var(--rx) * 1.2));
+      transition: transform 0.9s var(--ease-out), filter 0.6s;
+      filter: saturate(0.92) brightness(0.92);
+    }
+    &:hover .project-visual--shot img { filter: saturate(1.05) brightness(1); transform: scale(1.12) translate(calc(var(--ry) * -2.2), calc(var(--rx) * 2.2)); }
+
+    /* Shine across the image on hover */
+    .project-visual--shot::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.16) 48%, transparent 60%);
+      translate: -120% 0; transition: translate 0s;
+    }
+    &:hover .project-visual--shot::after { translate: 120% 0; transition: translate 1.1s var(--ease-out); }
+  }
+  @keyframes work-spin { to { --spin: 360deg; } }
+}
+
+/* Outside the layers on purpose: these replace the site-wide .reveal fade for the project cards. */
+  /* Entrance: image opens like a curtain, then the text comes up line by line */
+  .js #work .project.reveal {
+    opacity: 1; translate: none; filter: none;
+    .project-visual { clip-path: inset(0 0 100% 0 round var(--radius-lg)); transition: clip-path 1.1s var(--ease-out); }
+    .project-visual--shot img { scale: 1.25; transition: scale 1.6s var(--ease-out), transform 0.9s var(--ease-out), filter 0.6s; }
+    .project-body > :not(.work-index) { opacity: 0; translate: 0 22px; filter: blur(6px); transition: opacity 0.7s var(--ease-out), translate 0.9s var(--ease-out), filter 0.7s; }
+    .tags li { opacity: 0; scale: 0.8; transition: opacity 0.4s, scale 0.5s var(--ease-out); }
+    .work-index { opacity: 0; transition: opacity 0.8s 0.5s; }
+  }
+  .js #work .project.reveal.is-in {
+    .project-visual { clip-path: inset(0 0 0 0 round 0); }
+    .project-visual--shot img { scale: 1; }
+    .project-body > :not(.work-index) { opacity: 1; translate: 0 0; filter: none; }
+    .project-body > :nth-child(1) { transition-delay: 0.25s; }
+    .project-body > :nth-child(2) { transition-delay: 0.33s; }
+    .project-body > :nth-child(3) { transition-delay: 0.41s; }
+    .project-body > :nth-child(4) { transition-delay: 0.49s; }
+    .project-body > :nth-child(5) { transition-delay: 0.57s; }
+    .tags li { opacity: 1; scale: 1; transition-delay: calc(0.6s + var(--t, 0) * 45ms); }
+    .work-index { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-marquee .work-marquee-track { animation: none; }
+    #work .project, #work .project:hover { transform: none; }
+    #work .project::after { animation: none; }
+    .js #work .project.reveal .project-visual, .js #work .project.reveal .project-body > *, .js #work .project.reveal .tags li, .js #work .project.reveal .work-index { clip-path: none; opacity: 1; translate: none; filter: none; scale: none; transition: none; }
+    #work .project .project-visual--shot img, #work .project:hover .project-visual--shot img { transform: none; scale: none; }
+  }

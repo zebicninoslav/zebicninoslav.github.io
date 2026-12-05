@@ -160,9 +160,70 @@ function initCards() {
 
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
+/* ---------- Selected work: tilt, pointer light, index numbers, tech strip ---------- */
+function initWorkMotion() {
+  const section = document.querySelector('#work');
+  if (!section) return;
+  const cards = [...section.querySelectorAll('.project')];
+  const total = String(cards.length).padStart(2, '0');
+
+  cards.forEach((card, i) => {
+    const index = document.createElement('span');
+    index.className = 'work-index';
+    index.setAttribute('aria-hidden', 'true');
+    index.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${total}`;
+    (card.querySelector('.project-body') || card).append(index);
+    const glow = document.createElement('span');
+    glow.className = 'work-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    card.append(glow);
+    card.querySelectorAll('.tags li').forEach((li, t) => li.style.setProperty('--t', t));
+  });
+
+  // A moving strip with the tech used across the projects, under the heading.
+  const head = section.querySelector('.section-head');
+  const tech = [...new Set(cards.flatMap((c) => [...c.querySelectorAll('.tags li')].map((li) => li.textContent.trim())))];
+  if (head && tech.length) {
+    const strip = document.createElement('div');
+    strip.className = 'work-marquee';
+    strip.setAttribute('aria-hidden', 'true');
+    const row = tech.map((t) => `<span>${t.replace(/[<>&]/g, '')}</span>`).join('');
+    strip.innerHTML = `<div class="work-marquee-track">${row}${row}</div>`;
+    head.after(strip);
+  }
+
+  if (reduceMotion || !matchMedia('(pointer: fine)').matches) return;
+  const MAX = 5; // degrees
+  cards.forEach((card) => {
+    let frame = 0;
+    card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+    card.addEventListener('pointermove', (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        // Wide featured cards tilt less sideways, so they don't swing.
+        const k = r.width > 900 ? 0.45 : 1;
+        card.style.setProperty('--ry', `${((x - 0.5) * MAX * 2 * k).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${((0.5 - y) * MAX * 2).toFixed(2)}deg`);
+        card.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+    });
+    card.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
 initMail();
 initCards();
 initReveal();
 initSpotlight();
 initTabs();
 initPalette();
+initWorkMotion();
