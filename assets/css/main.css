@@ -977,3 +977,45 @@
     .js #work .project.reveal .project-visual, .js #work .project.reveal .project-body > *, .js #work .project.reveal .tags li, .js #work .project.reveal .work-index { clip-path: none; opacity: 1; translate: none; filter: none; scale: none; transition: none; }
     #work .project .project-visual--shot img, #work .project:hover .project-visual--shot img { transform: none; scale: none; }
   }
+
+/* ---------- Selected work: expert layer (work-fx.js) ---------- */
+#work .work-liquid {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
+  opacity: 0; pointer-events: none; display: block;
+}
+#work .project-visual--shot .shot-cta { z-index: 2; }
+
+/* Deck: featured cards stick under the header while the next one slides over */
+#work.has-deck .project--featured {
+  position: sticky; top: 92px; z-index: 0;
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--ease-out), border-color 0.4s, box-shadow 0.6s var(--ease-out), scale 0.08s linear, filter 0.08s linear;
+}
+#work.has-deck .project--featured ~ .project { z-index: 1; }
+#work.has-deck .project:not(.project--featured) { position: relative; }
+#work.has-deck .work-grid { padding-bottom: 2rem; }
+
+/* Cursor */
+.work-cursor {
+  position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
+  width: 0; height: 0; opacity: 0; transition: opacity 0.3s;
+  span {
+    position: absolute; left: 0; top: 0; translate: -50% -50%;
+    display: grid; place-items: center;
+    width: 14px; height: 14px; border-radius: 999px;
+    background: var(--accent); color: var(--bg);
+    font: 600 0.72rem/1 var(--font-mono); letter-spacing: 0.02em; white-space: nowrap;
+    overflow: hidden; color: transparent;
+    transition: width 0.45s var(--ease-out), height 0.45s var(--ease-out), color 0.25s, background 0.3s, padding 0.45s var(--ease-out);
+    mix-blend-mode: normal;
+  }
+  &.is-on { opacity: 1; }
+  &.is-link span { width: 34px; height: 34px; background: color-mix(in oklch, var(--accent) 25%, transparent); border: 1px solid var(--accent); }
+  &.is-view span { width: auto; height: 42px; padding: 0 1.1rem; color: var(--bg); box-shadow: 0 10px 30px -10px var(--accent); }
+}
+#work .project-visual--shot:hover .shot-cta { opacity: 0 !important; }
+#work .link-arrow { transition: translate 0.25s var(--ease-out), color 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-cursor { display: none; }
+}
