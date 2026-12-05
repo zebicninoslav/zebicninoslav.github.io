@@ -196,7 +196,7 @@
         <header class="section-head reveal">
           <p class="section-label mono"><span>01</span> Selected work</p>
           <h2 id="work-title" class="section-title">Real stores, real code.<br><span class="text-dim">Shipped and maintained.</span></h2>
-          <p class="section-lead">A store running in production, plus open-source projects you can install and try live in your browser.</p>
+          <p class="section-lead">A store running in production, plus open-source plugins, tools and apps. Most of them run live in your browser, no install needed.</p>
         </header>
 
         <div class="work-grid">
@@ -238,6 +238,31 @@
             </div>
           </article>
 
+          <!-- Slotwise (featured) -->
+          <article class="project project--featured reveal">
+            <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotwise/main/playground/blueprint-admin.json" target="_blank" rel="noopener" aria-label="Try live demo: Slotwise">
+              <img src="assets/img/slotwise.jpg" alt="Slotwise admin calendar with staff appointments, a tour with seats and a cabin rental in one week view" width="1200" height="618" loading="lazy" decoding="async">
+              <span class="shot-cta mono">Try live demo ↗</span>
+            </a>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · Premium-grade plugin</span>
+              </div>
+              <h3 class="project-title">Slotwise <span class="text-dim">Booking for WordPress</span></h3>
+              <p class="project-desc">
+                One plugin for every kind of booking: staff appointments, events with seats and nightly rentals. Working hours, a drag-and-drop admin calendar, customer accounts with reschedule and cancel, a waiting list, reminders, WooCommerce payments, two-way Google Calendar sync, ICS feeds and signed webhooks.
+              </p>
+              <ul class="tags mono" aria-label="Tech stack">
+                <li>PHP</li><li>React</li><li>REST API</li><li>WooCommerce</li><li>Google OAuth</li><li>Webhooks</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotwise/main/playground/blueprint-admin.json" target="_blank" rel="noopener">Admin demo <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow link-arrow--muted" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotwise/main/playground/blueprint.json" target="_blank" rel="noopener">Customer demo <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow link-arrow--muted" href="https://github.com/zebicninoslav/slotwise" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
           <!-- ShopDesk (featured, WordPress.org plugin) -->
           <article class="project project--featured reveal">
             <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/shopdesk/main/playground/blueprint.json" target="_blank" rel="noopener" aria-label="Open the ShopDesk live demo">
@@ -264,8 +289,54 @@
             </div>
           </article>
 
-          <!-- Headless storefront (featured) -->
+          <!-- WP Inspector (featured) -->
           <article class="project project--featured reveal">
+            <a class="project-visual project-visual--shot" href="https://github.com/zebicninoslav/wp-inspector" target="_blank" rel="noopener" aria-label="View on GitHub: WP Inspector">
+              <img src="assets/img/wp-inspector.jpg" alt="WP Inspector popup: health score, findings, plugins with versions and vulnerabilities, and page speed" width="1200" height="618" loading="lazy" decoding="async">
+              <span class="shot-cta mono">View on GitHub ↗</span>
+            </a>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · Chrome & Firefox</span>
+              </div>
+              <h3 class="project-title">WP Inspector <span class="text-dim">browser extension</span></h3>
+              <p class="project-desc">
+                One click shows what any WordPress site runs on: theme, plugins and versions across several pages, known vulnerabilities, security gaps like a public debug.log or exposed user names, and real page speed. Exports a branded PDF report for clients.
+              </p>
+              <ul class="tags mono" aria-label="Tech stack">
+                <li>JavaScript</li><li>Manifest V3</li><li>WordPress REST API</li><li>Security</li><li>E2E tests</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/zebicninoslav/wp-inspector" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Studioshot -->
+          <article class="project reveal">
+            <a class="project-visual project-visual--shot" href="https://github.com/zebicninoslav/studioshot" target="_blank" rel="noopener" aria-label="View on GitHub: Studioshot">
+              <img src="assets/img/studioshot.jpg" alt="A wooden lure photographed on a table, and the same lure cut out on a clean white background with a soft shadow" width="1200" height="585" loading="lazy" decoding="async">
+              <span class="shot-cta mono">View on GitHub ↗</span>
+            </a>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · Python + WordPress</span>
+              </div>
+              <h3 class="project-title">Studioshot <span class="text-dim">product photos</span></h3>
+              <p class="project-desc">
+                Turns phone photos into clean catalogue shots right in the Media Library: background removal, straightening, colour fix and a soft shadow. A Python image service with a WooCommerce plugin, background queue and one-click undo.
+              </p>
+              <ul class="tags mono" aria-label="Tech stack">
+                <li>Python</li><li>OpenCV</li><li>WooCommerce</li><li>Docker</li><li>Action Scheduler</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://github.com/zebicninoslav/studioshot" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Headless storefront -->
+          <article class="project reveal">
             <a class="project-visual project-visual--shot" href="https://zebicninoslav.github.io/headless-storefront/" target="_blank" rel="noopener" aria-label="Open the headless storefront">
               <img src="assets/img/headless-storefront.jpg" alt="A headless WooCommerce storefront with category filters and a product grid" width="1200" height="618" loading="lazy" decoding="async">
               <span class="shot-cta mono">Open storefront ↗</span>
@@ -289,102 +360,49 @@
             </div>
           </article>
 
-          <!-- Premium block theme -->
+          <!-- ClientDesk -->
           <article class="project reveal">
-            <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/drina-theme/main/playground/blueprint.json" target="_blank" rel="noopener" aria-label="Open the Drina theme live demo">
-              <img src="assets/img/drina-theme.jpg" alt="Drina theme homepage: a river landscape hero with the headline Gear made for quiet water" width="1200" height="585" loading="lazy" decoding="async">
+            <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/clientdesk/main/playground/blueprint.json" target="_blank" rel="noopener" aria-label="Try live demo: ClientDesk">
+              <img src="assets/img/clientdesk.jpg" alt="ClientDesk client portal: a project with progress, milestones, shared files and requests" width="1200" height="585" loading="lazy" decoding="async">
               <span class="shot-cta mono">Try live demo ↗</span>
             </a>
             <div class="project-body">
               <div class="project-top">
                 <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · v1.0</span>
               </div>
-              <h3 class="project-title">Drina <span class="text-dim">Block Theme</span></h3>
+              <h3 class="project-title">ClientDesk <span class="text-dim">client portal</span></h3>
               <p class="project-desc">
-                A premium Full Site Editing theme for outdoor and handmade goods stores, built entirely on
-                <code>theme.json</code>, 9 block patterns and 3 style variations. WooCommerce-ready, self-hosted fonts and zero front-end JavaScript.
+                A private portal for agencies and freelancers: projects with milestones, protected file sharing, requests with replies and invoices, all inside WordPress with its own clean front end for clients.
               </p>
               <ul class="tags mono" aria-label="Tech stack">
-                <li>FSE</li><li>theme.json v3</li><li>Patterns</li><li>WooCommerce</li><li>Playground</li>
+                <li>PHP</li><li>React</li><li>REST API</li><li>Roles & caps</li><li>Private files</li>
               </ul>
               <div class="project-links">
-                <a class="link-arrow" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/drina-theme/main/playground/blueprint.json" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow link-arrow--muted" href="https://github.com/zebicninoslav/drina-theme" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/clientdesk/main/playground/blueprint.json" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow link-arrow--muted" href="https://github.com/zebicninoslav/clientdesk" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <!-- WooCommerce plugin: Swatch & Ship -->
+          <!-- Ferry -->
           <article class="project reveal">
-            <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/swatch-and-ship/main/playground/blueprint.json" target="_blank" rel="noopener" aria-label="Open the Swatch &amp; Ship live demo">
-              <img src="assets/img/swatch-and-ship.jpg" alt="A product page with colour swatches, length buttons and a free shipping progress bar" width="1200" height="585" loading="lazy" decoding="async">
-              <span class="shot-cta mono">Try live demo ↗</span>
+            <a class="project-visual project-visual--shot" href="https://github.com/zebicninoslav/ferry" target="_blank" rel="noopener" aria-label="View on GitHub: Ferry">
+              <img src="assets/img/ferry.jpg" alt="Ferry: a wheel of options around a file, with Convert, Tools and Actions rings" width="1200" height="585" loading="lazy" decoding="async">
+              <span class="shot-cta mono">View on GitHub ↗</span>
             </a>
             <div class="project-body">
               <div class="project-top">
-                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · v1.0</span>
+                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · Linux app</span>
               </div>
-              <h3 class="project-title">Swatch &amp; Ship <span class="text-dim">for WooCommerce</span></h3>
+              <h3 class="project-title">Ferry <span class="text-dim">file converter</span></h3>
               <p class="project-desc">
-                Colour, image and label swatches that switch the product photo, plus a free shipping progress bar
-                that updates live in the classic and block cart through the Store API. Accessible, lightweight and built on native WooCommerce.
+                A Linux desktop app: drop a file on a wheel to convert it (hundreds of format pairs), compress, merge, OCR or move it. GTK 4 and libadwaita, an edge dock on Wayland, and CI that starts the real app on Ubuntu.
               </p>
               <ul class="tags mono" aria-label="Tech stack">
-                <li>WooCommerce</li><li>PHP</li><li>Store API</li><li>Cart blocks</li><li>a11y</li>
+                <li>Python</li><li>GTK 4</li><li>libadwaita</li><li>ffmpeg</li><li>Wayland</li>
               </ul>
               <div class="project-links">
-                <a class="link-arrow" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/swatch-and-ship/main/playground/blueprint.json" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow link-arrow--muted" href="https://github.com/zebicninoslav/swatch-and-ship" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Gutenberg blocks plugin -->
-          <article class="project reveal">
-            <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/studio-blocks/main/playground/blueprint.json" target="_blank" rel="noopener" aria-label="Open the Studio Blocks live demo">
-              <img src="assets/img/studio-blocks.jpg" alt="A pricing table block with a monthly and yearly switch and a highlighted plan" width="1200" height="585" loading="lazy" decoding="async">
-              <span class="shot-cta mono">Try live demo ↗</span>
-            </a>
-            <div class="project-body">
-              <div class="project-top">
-                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · v1.0</span>
-              </div>
-              <h3 class="project-title">Studio <span class="text-dim">Blocks</span></h3>
-              <p class="project-desc">
-                Tabs, FAQ with schema, a pricing table with a billing toggle and animated counters. React in the editor,
-                server-rendered PHP and the <code>Interactivity API</code> on the front end, with full keyboard support.
-              </p>
-              <ul class="tags mono" aria-label="Tech stack">
-                <li>React</li><li>Block API v3</li><li>Interactivity API</li><li>esbuild</li><li>PHP</li>
-              </ul>
-              <div class="project-links">
-                <a class="link-arrow" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/studio-blocks/main/playground/blueprint.json" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow link-arrow--muted" href="https://github.com/zebicninoslav/studio-blocks" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- React product configurator -->
-          <article class="project reveal">
-            <a class="project-visual project-visual--shot" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/live-product-configurator/main/playground/blueprint.json" target="_blank" rel="noopener" aria-label="Open the Live Product Configurator demo">
-              <img src="assets/img/configurator.jpg" alt="A product configurator with a live lure preview, colour swatches and options" width="1200" height="585" loading="lazy" decoding="async">
-              <span class="shot-cta mono">Try live demo ↗</span>
-            </a>
-            <div class="project-body">
-              <div class="project-top">
-                <span class="badge badge--live"><span class="status-dot" aria-hidden="true"></span>Open source · v1.0</span>
-              </div>
-              <h3 class="project-title">Live Product <span class="text-dim">Configurator</span></h3>
-              <p class="project-desc">
-                A React configurator for WooCommerce: live SVG preview, instant pricing, shareable design links and PNG export.
-                Every add-to-cart is validated and re-priced on the server, and the design follows the order through cart and checkout.
-              </p>
-              <ul class="tags mono" aria-label="Tech stack">
-                <li>React</li><li>SVG</li><li>WooCommerce</li><li>PHP</li><li>esbuild</li>
-              </ul>
-              <div class="project-links">
-                <a class="link-arrow" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/live-product-configurator/main/playground/blueprint.json" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-                <a class="link-arrow link-arrow--muted" href="https://github.com/zebicninoslav/live-product-configurator" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="link-arrow" href="https://github.com/zebicninoslav/ferry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
