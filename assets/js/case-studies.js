@@ -36,7 +36,7 @@ const CASES = {
       'Two-way Google Calendar sync with each owner\'s own Google credentials, ICS feeds and HMAC-signed webhooks with retries.',
     ],
     details: ['Busy times from Google block slots in Slotdesk, so nothing gets booked twice.', 'Browser tests cover the booking flow on desktop and mobile, the admin and the integrations.'],
-    gallery: ['slotwise-1', 'slotwise-2', 'slotwise-3', 'slotwise-4'],
+    gallery: ['slotdesk-1', 'slotdesk-2', 'slotdesk-3', 'slotdesk-4'],
   },
   shopdesk: {
     title: 'ShopDesk',
