@@ -1,5 +1,5 @@
 // Case studies: the project image grows out of its card into a full page about the project
-// (View Transitions API, with a plain fade where it isn't supported). Deep links: #case/slotwise.
+// (View Transitions API, with a plain fade where it isn't supported). Deep links: #case/slotdesk.
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IMG = 'assets/img/case/';
@@ -21,12 +21,12 @@ const CASES = {
     details: ['Everything in-house: no page builder and no paid add-ons to renew.', 'Full Serbian and English versions of every page and email.'],
     gallery: [],
   },
-  slotwise: {
-    title: 'Slotwise',
+  slotdesk: {
+    title: 'Slotdesk',
     kicker: 'Open source · Booking for WordPress',
     tagline: 'One plugin for every kind of booking: appointments with staff, events with seats and nightly rentals.',
     stack: ['PHP', 'React', 'REST API', 'WooCommerce', 'Google OAuth', 'Webhooks', 'ICS'],
-    links: [['Admin demo', 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotwise/main/playground/blueprint-admin.json'], ['Customer demo', 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotwise/main/playground/blueprint.json'], ['GitHub', 'https://github.com/zebicninoslav/slotwise']],
+    links: [['Admin demo', 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotdesk/main/playground/blueprint-admin.json'], ['Customer demo', 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/slotdesk/main/playground/blueprint.json'], ['GitHub', 'https://github.com/zebicninoslav/slotdesk']],
     challenge: 'Booking plugins usually do one thing well: a salon gets appointments, a tour company gets events, a cabin gets rentals. Businesses that do more than one end up with two plugins, two calendars and double bookings.',
     built: [
       'One engine for appointments, seated events and day or night rentals, with working hours, breaks and time off per staff member.',
@@ -35,7 +35,7 @@ const CASES = {
       'Editable emails, reminders and follow-ups, plus WooCommerce payments and deposits.',
       'Two-way Google Calendar sync with each owner\'s own Google credentials, ICS feeds and HMAC-signed webhooks with retries.',
     ],
-    details: ['Busy times from Google block slots in Slotwise, so nothing gets booked twice.', 'Browser tests cover the booking flow on desktop and mobile, the admin and the integrations.'],
+    details: ['Busy times from Google block slots in Slotdesk, so nothing gets booked twice.', 'Browser tests cover the booking flow on desktop and mobile, the admin and the integrations.'],
     gallery: ['slotwise-1', 'slotwise-2', 'slotwise-3', 'slotwise-4'],
   },
   shopdesk: {
@@ -258,7 +258,7 @@ export function close({ pop = false } = {}) {
 }
 
 function initCards() {
-  const titles = { 'Nino Studio': 'nino', Slotwise: 'slotwise', ShopDesk: 'shopdesk', 'WP Inspector': 'wp-inspector', Studioshot: 'studioshot', 'Headless WooCommerce': 'headless', ClientDesk: 'clientdesk', Ferry: 'ferry' };
+  const titles = { 'Nino Studio': 'nino', Slotdesk: 'slotdesk', ShopDesk: 'shopdesk', 'WP Inspector': 'wp-inspector', Studioshot: 'studioshot', 'Headless WooCommerce': 'headless', ClientDesk: 'clientdesk', Ferry: 'ferry' };
   document.querySelectorAll('#work .project').forEach((card) => {
     const name = card.querySelector('.project-title')?.getAttribute('aria-label') || card.querySelector('.project-title')?.textContent || '';
     const id = Object.entries(titles).find(([t]) => name.trim().startsWith(t))?.[1];

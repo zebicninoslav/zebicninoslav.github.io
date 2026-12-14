@@ -2,7 +2,7 @@
 
 const PROJECTS = [
   ['nino', 'Nino Studio', 'Live WooCommerce store for handmade lures'],
-  ['slotwise', 'Slotwise', 'Booking plugin: appointments, events, rentals'],
+  ['slotdesk', 'Slotdesk', 'Booking plugin: appointments, events, rentals'],
   ['shopdesk', 'ShopDesk', 'Simple WooCommerce admin, WordPress.org plugin'],
   ['wp-inspector', 'WP Inspector', 'Browser extension that audits WordPress sites'],
   ['studioshot', 'Studioshot', 'Python + WooCommerce product photo cleanup'],
@@ -19,7 +19,7 @@ const COMMANDS = {
     'Commands:',
     '  <b>about</b>        who I am',
     '  <b>projects</b>     what I have built',
-    '  <b>open</b> &lt;name&gt;  read a case study, e.g. <i>open slotwise</i>',
+    '  <b>open</b> &lt;name&gt;  read a case study, e.g. <i>open slotdesk</i>',
     '  <b>skills</b>       what I work with',
     '  <b>contact</b>      how to reach me',
     '  <b>hire</b>         start a project',
