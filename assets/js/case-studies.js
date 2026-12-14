@@ -40,10 +40,10 @@ const CASES = {
   },
   shopdesk: {
     title: 'ShopDesk',
-    kicker: 'Free plugin · In review on WordPress.org',
+    kicker: 'Free plugin · WordPress.org',
     tagline: 'A calm admin for WooCommerce store owners: today\'s numbers, orders to ship, products and customers in one place.',
     stack: ['WooCommerce', 'React', 'REST API', 'HPOS', 'Plugin Check'],
-    links: [['Live demo', 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/shopdesk/main/playground/blueprint.json'], ['GitHub', 'https://github.com/zebicninoslav/shopdesk']],
+    links: [['WordPress.org', 'https://wordpress.org/plugins/shopdesk/'], ['Live demo', 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/zebicninoslav/shopdesk/main/playground/blueprint.json'], ['GitHub', 'https://github.com/zebicninoslav/shopdesk']],
     challenge: 'Store owners who aren\'t technical get lost in the WooCommerce admin. Clients call their agency to ask "how many orders do I have to ship?" or "where do I change a price?".',
     built: [
       'A dashboard with today\'s sales, orders waiting to ship, low stock and a simple sales chart.',
